@@ -50,9 +50,23 @@ def get_current_user(authorization: str | None = Header(default=None)):
         raise HTTPException(status_code=401, detail="Invalid or expired token")
 
     user_id = payload.get("sub")
-    return {
+    email = payload.get("email")
+    role = payload.get("role", "authenticated")
+    user_obj = {
         "id": user_id,
+        "user_id": user_id,
         "M_ID": user_id,
-        "email": payload.get("email"),
-        "role": payload.get("role", "authenticated"),
+        "email": email,
+        "role": role,
+    }
+    return {
+        "user": user_obj,
+        "id": user_id,
+        "user_id": user_id,
+        "M_ID": user_id,
+        "email": email,
+        "role": role,
+        "profile": user_obj,
+        "company": None,
+        "company_id": None,
     }
