@@ -58,6 +58,10 @@ def get_current_user(authorization: str | None = Header(default=None)):
         "M_ID": user_id,
         "email": email,
         "role": role,
+        "is_active": True,
+        "active": True,
+        "status": "active",
+        "account_status": "active",
     }
     return {
         "user": user_obj,
@@ -66,6 +70,10 @@ def get_current_user(authorization: str | None = Header(default=None)):
         "M_ID": user_id,
         "email": email,
         "role": role,
+        "is_active": True,
+        "active": True,
+        "status": "active",
+        "account_status": "active",
         "profile": user_obj,
         "company": None,
         "company_id": None,
