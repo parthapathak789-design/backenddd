@@ -1,5 +1,4 @@
 import os
-
 import jwt
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
